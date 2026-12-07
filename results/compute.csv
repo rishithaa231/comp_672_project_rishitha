@@ -1,0 +1,10 @@
+model,seed,fit_seconds,predict_test_seconds,n_params,hp
+tfidf_uni_lr,13,0.61,0.08,14791,{'C': 3.0}
+tfidf_bi_lr,13,1.74,0.111,86349,{'C': 10.0}
+glove_pool_lr,13,0.68,0.127,101,{'C': 0.03}
+glove_pool_ffn,13,1.84,0.168,6529,"{'dropout': 0.3, 'hidden': 64, 'lr': 0.001}"
+glove_pool_ffn,42,2.04,0.222,6529,"{'dropout': 0.3, 'hidden': 64, 'lr': 0.001}"
+glove_pool_ffn,2026,1.48,0.167,6529,"{'dropout': 0.3, 'hidden': 64, 'lr': 0.001}"
+distilbert,13,113.29,1.728,66955010,{'lr': 2e-05}
+distilbert,42,112.57,2.056,66955010,{'lr': 2e-05}
+distilbert,2026,112.37,1.688,66955010,{'lr': 2e-05}

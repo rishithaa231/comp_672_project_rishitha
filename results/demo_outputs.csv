@@ -1,0 +1,71 @@
+model,input,label,prob_pos,flags
+tfidf_uni_lr,"A warm, funny and beautifully acted film.",positive,0.994,
+tfidf_uni_lr,"A dull, lifeless mess from start to finish.",negative,0.037,
+tfidf_uni_lr,The movie is not good.,negative,0.427,
+tfidf_uni_lr,The movie is not bad at all.,negative,0.009,
+tfidf_uni_lr,"I did n't hate it, but I did n't love it either.",negative,0.236,
+tfidf_uni_lr,"Great, another two hours of my life I will never get back.",positive,0.573,
+tfidf_uni_lr,Visually stunning but emotionally hollow.,negative,0.48,
+tfidf_uni_lr,,abstain,,empty_or_no_tokens
+tfidf_uni_lr,     ,abstain,,empty_or_no_tokens
+tfidf_uni_lr,None,abstain,,not_a_string
+tfidf_uni_lr,12345,abstain,,not_a_string
+tfidf_uni_lr,😀😀😀,abstain,,all_tokens_unknown
+tfidf_uni_lr,qwxzv blorptk zzyzx,abstain,,all_tokens_unknown
+tfidf_uni_lr,good good good good good good good good good good good go...,positive,0.875,truncated_chars
+tfidf_bi_lr,"A warm, funny and beautifully acted film.",positive,0.999,
+tfidf_bi_lr,"A dull, lifeless mess from start to finish.",negative,0.025,
+tfidf_bi_lr,The movie is not good.,negative,0.12,
+tfidf_bi_lr,The movie is not bad at all.,negative,0.007,
+tfidf_bi_lr,"I did n't hate it, but I did n't love it either.",negative,0.101,
+tfidf_bi_lr,"Great, another two hours of my life I will never get back.",negative,0.492,
+tfidf_bi_lr,Visually stunning but emotionally hollow.,negative,0.5,
+tfidf_bi_lr,,abstain,,empty_or_no_tokens
+tfidf_bi_lr,     ,abstain,,empty_or_no_tokens
+tfidf_bi_lr,None,abstain,,not_a_string
+tfidf_bi_lr,12345,abstain,,not_a_string
+tfidf_bi_lr,😀😀😀,abstain,,all_tokens_unknown
+tfidf_bi_lr,qwxzv blorptk zzyzx,abstain,,all_tokens_unknown
+tfidf_bi_lr,good good good good good good good good good good good go...,positive,0.94,truncated_chars
+glove_pool_lr,"A warm, funny and beautifully acted film.",positive,0.996,
+glove_pool_lr,"A dull, lifeless mess from start to finish.",negative,0.008,
+glove_pool_lr,The movie is not good.,positive,0.501,
+glove_pool_lr,The movie is not bad at all.,negative,0.035,
+glove_pool_lr,"I did n't hate it, but I did n't love it either.",negative,0.089,
+glove_pool_lr,"Great, another two hours of my life I will never get back.",positive,0.815,
+glove_pool_lr,Visually stunning but emotionally hollow.,positive,0.946,
+glove_pool_lr,,abstain,,empty_or_no_tokens
+glove_pool_lr,     ,abstain,,empty_or_no_tokens
+glove_pool_lr,None,abstain,,not_a_string
+glove_pool_lr,12345,abstain,,not_a_string
+glove_pool_lr,😀😀😀,abstain,,all_tokens_unknown
+glove_pool_lr,qwxzv blorptk zzyzx,negative,0.156,mostly_unknown_tokens
+glove_pool_lr,good good good good good good good good good good good go...,positive,1.0,truncated_chars
+glove_pool_ffn,"A warm, funny and beautifully acted film.",positive,1.0,
+glove_pool_ffn,"A dull, lifeless mess from start to finish.",negative,0.001,
+glove_pool_ffn,The movie is not good.,positive,0.538,
+glove_pool_ffn,The movie is not bad at all.,negative,0.025,
+glove_pool_ffn,"I did n't hate it, but I did n't love it either.",negative,0.08,
+glove_pool_ffn,"Great, another two hours of my life I will never get back.",positive,0.881,
+glove_pool_ffn,Visually stunning but emotionally hollow.,positive,0.987,
+glove_pool_ffn,,abstain,,empty_or_no_tokens
+glove_pool_ffn,     ,abstain,,empty_or_no_tokens
+glove_pool_ffn,None,abstain,,not_a_string
+glove_pool_ffn,12345,abstain,,not_a_string
+glove_pool_ffn,😀😀😀,abstain,,all_tokens_unknown
+glove_pool_ffn,qwxzv blorptk zzyzx,negative,0.036,mostly_unknown_tokens
+glove_pool_ffn,good good good good good good good good good good good go...,positive,1.0,truncated_chars
+distilbert,"A warm, funny and beautifully acted film.",positive,0.995,
+distilbert,"A dull, lifeless mess from start to finish.",negative,0.009,
+distilbert,The movie is not good.,negative,0.013,
+distilbert,The movie is not bad at all.,positive,0.845,
+distilbert,"I did n't hate it, but I did n't love it either.",negative,0.234,
+distilbert,"Great, another two hours of my life I will never get back.",positive,0.965,
+distilbert,Visually stunning but emotionally hollow.,negative,0.021,
+distilbert,,abstain,,empty_or_no_tokens
+distilbert,     ,abstain,,empty_or_no_tokens
+distilbert,None,abstain,,not_a_string
+distilbert,12345,abstain,,not_a_string
+distilbert,😀😀😀,abstain,,all_tokens_unknown
+distilbert,qwxzv blorptk zzyzx,negative,0.135,
+distilbert,good good good good good good good good good good good go...,positive,0.631,truncated_chars

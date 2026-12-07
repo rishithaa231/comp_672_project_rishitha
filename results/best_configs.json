@@ -1,0 +1,39 @@
+{
+  "distilbert": {
+    "dev_accuracy": 0.9025229357798165,
+    "hp": {
+      "lr": 2e-05
+    },
+    "tuned_with_seed": 13
+  },
+  "glove_pool_ffn": {
+    "dev_accuracy": 0.783256880733945,
+    "hp": {
+      "dropout": 0.3,
+      "hidden": 64,
+      "lr": 0.001
+    },
+    "tuned_with_seed": 13
+  },
+  "glove_pool_lr": {
+    "dev_accuracy": 0.7752293577981652,
+    "hp": {
+      "C": 0.03
+    },
+    "tuned_with_seed": 13
+  },
+  "tfidf_bi_lr": {
+    "dev_accuracy": 0.7947247706422018,
+    "hp": {
+      "C": 10.0
+    },
+    "tuned_with_seed": 13
+  },
+  "tfidf_uni_lr": {
+    "dev_accuracy": 0.7924311926605505,
+    "hp": {
+      "C": 3.0
+    },
+    "tuned_with_seed": 13
+  }
+}

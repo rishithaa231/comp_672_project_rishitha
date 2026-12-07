@@ -1,0 +1,142 @@
+{
+  "dataset_revision_sha": "00ea8ccb7a54b4e3780a3e51aa3f80361ff849c0",
+  "embedding": {
+    "backend": "gensim",
+    "name": "glove-wiki-gigaword-100"
+  },
+  "final_eval_total_seconds": 382.4,
+  "hardware": {
+    "cpu_count": 2,
+    "cuda_available": true,
+    "gpu": "Tesla T4",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130"
+  },
+  "model_revisions": {
+    "distilbert": {
+      "hf_name": "distilbert-base-uncased",
+      "hub_sha_at_run": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+      "pinned_revision": null
+    }
+  },
+  "models": {
+    "distilbert": {
+      "deterministic": false,
+      "fixed": {
+        "batch_size": 32,
+        "epochs": 3,
+        "fp16": false,
+        "max_length": 128,
+        "warmup_ratio": 0.1,
+        "weight_decay": 0.01
+      },
+      "grid": {
+        "lr": [
+          2e-05,
+          5e-05
+        ]
+      },
+      "hf_name": "distilbert-base-uncased",
+      "kind": "transformer",
+      "revision": null,
+      "save_weights_seed": 13
+    },
+    "glove_pool_ffn": {
+      "deterministic": false,
+      "fixed": {
+        "batch_size": 64,
+        "max_epochs": 60,
+        "patience": 6,
+        "weight_decay": 0.0
+      },
+      "grid": {
+        "dropout": [
+          0.3
+        ],
+        "hidden": [
+          64,
+          256
+        ],
+        "lr": [
+          0.001,
+          0.0003
+        ]
+      },
+      "kind": "pooled_ffn"
+    },
+    "glove_pool_lr": {
+      "deterministic": true,
+      "grid": {
+        "C": [
+          0.003,
+          0.01,
+          0.03,
+          0.1,
+          0.3,
+          1,
+          3,
+          10
+        ]
+      },
+      "kind": "pooled_lr"
+    },
+    "tfidf_bi_lr": {
+      "deterministic": true,
+      "grid": {
+        "C": [
+          0.1,
+          0.3,
+          1,
+          3,
+          10,
+          30,
+          100
+        ]
+      },
+      "kind": "tfidf_lr",
+      "ngram_range": [
+        1,
+        2
+      ]
+    },
+    "tfidf_uni_lr": {
+      "deterministic": true,
+      "grid": {
+        "C": [
+          0.1,
+          0.3,
+          1,
+          3,
+          10,
+          30,
+          100
+        ]
+      },
+      "kind": "tfidf_lr",
+      "ngram_range": [
+        1,
+        1
+      ]
+    }
+  },
+  "packages": {
+    "datasets": "4.8.5",
+    "gensim": "4.4.0",
+    "huggingface_hub": "1.33.0",
+    "joblib": "1.6.0",
+    "matplotlib": "3.10.0",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "pyyaml": "6.0.4",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.16.3",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.0"
+  },
+  "seeds": [
+    13,
+    42,
+    2026
+  ]
+}

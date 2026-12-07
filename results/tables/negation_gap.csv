@@ -1,0 +1,2 @@
+a,b,gain_in_subset,gain_outside,gap,ci_low,ci_high,n_subset,n,H2_met
+glove_pool_ffn,distilbert,0.18097876269621424,0.10936073059360732,0.07161803210260692,0.02327976307387767,0.11992703287154496,361,1821,True
