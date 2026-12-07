@@ -1,0 +1,32 @@
+# LOCAL PLUMBING TEST ONLY - NOT USED FOR ANY REPORTED RESULT.
+# Same as default.yaml except the "distilbert" slot is a bigram TF-IDF stand-in so the analysis code
+# (primary comparison, negation gap, shuffle diagnostic, failure sheet) can be exercised on a machine
+# without torch or network access. Run with: --data-dir data_synth/processed --results-dir results_synth --embedding random
+project: sst2-pooled-vs-transformer-LOCAL-SYNTHETIC-TEST
+seeds: [13, 42, 2026]
+data: {hf_dataset: none, hf_split_map: {train: train, dev: validation, test: test}, processed_dir: data_synth/processed, manifest: data/manifest_synth.json}
+embedding: {backend: random, name: none, dim: 50}
+text: {max_chars: 5000}
+shuffle: {n_variants: 3}
+models:
+  tfidf_uni_lr: {kind: tfidf_lr, ngram_range: [1, 1], grid: {C: [0.1, 1, 10]}, deterministic: true}
+  tfidf_bi_lr: {kind: tfidf_lr, ngram_range: [1, 2], grid: {C: [0.1, 1, 10]}, deterministic: true}
+  glove_pool_lr: {kind: pooled_lr, grid: {C: [0.01, 0.1, 1]}, deterministic: true}
+  glove_pool_ffn:
+    kind: pooled_ffn
+    grid: {hidden: [16, 32], lr: [0.001, 0.003], dropout: [0.3]}
+    fixed: {batch_size: 64, max_epochs: 15, patience: 4, weight_decay: 0.0}
+    deterministic: false
+  distilbert: {kind: tfidf_lr, ngram_range: [1, 2], grid: {C: [1, 10]}, deterministic: true}   # STAND-IN
+analysis:
+  n_boot: 1000
+  bootstrap_seed: 0
+  success_margin_points: 3.0
+  pooled_candidates: [glove_pool_lr, glove_pool_ffn]
+  comparisons:
+    - {id: C1, a: tfidf_uni_lr, b: tfidf_bi_lr, desc: "local word order (bigrams) added to the unigram baseline"}
+    - {id: C2, a: tfidf_uni_lr, b: glove_pool_lr, desc: "sparse bag-of-words -> dense mean-pooled embedding"}
+    - {id: C3, a: glove_pool_lr, b: glove_pool_ffn, desc: "linear -> one-hidden-layer FFN on identical pooled features"}
+    - {id: C4, a: BEST_POOLED, b: distilbert, primary: true, desc: "best pooled model (by dev) -> STAND-IN for DistilBERT"}
+  negation_gap: {a: BEST_POOLED, b: distilbert}
+  failure_examples_per_category: 4

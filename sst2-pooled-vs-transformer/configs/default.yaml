@@ -1,0 +1,63 @@
+# Single source of truth for every run. See docs/preregistration.md for the rationale.
+project: sst2-pooled-vs-transformer
+seeds: [13, 42, 2026]          # stochastic models are trained once per seed
+
+data:
+  hf_dataset: SetFit/sst2
+  hf_split_map: {train: train, dev: validation, test: test}   # our name -> HF split name
+  processed_dir: data/processed                               # CSVs written by scripts/01_prepare_data.py (git-ignored)
+  manifest: data/manifest.json                                 # committed: counts, hashes, dataset revision
+
+embedding:
+  backend: gensim                  # "random" is for smoke tests only, never for reported results
+  name: glove-wiki-gigaword-100    # GloVe 6B, 100d (Wikipedia 2014 + Gigaword 5), frozen
+  dim: 50                          # only used by the "random" backend
+
+text:
+  max_chars: 5000                  # inference-time guard
+
+shuffle:
+  n_variants: 3                    # word-order-shuffled copies of each test sentence (diagnostic H3)
+
+# Grids are searched on DEV only. Ties go to the first grid value (listed simplest first).
+models:
+  tfidf_uni_lr:
+    kind: tfidf_lr
+    ngram_range: [1, 1]
+    grid: {C: [0.1, 0.3, 1, 3, 10, 30, 100]}
+    deterministic: true
+  tfidf_bi_lr:
+    kind: tfidf_lr
+    ngram_range: [1, 2]
+    grid: {C: [0.1, 0.3, 1, 3, 10, 30, 100]}
+    deterministic: true
+  glove_pool_lr:
+    kind: pooled_lr
+    grid: {C: [0.003, 0.01, 0.03, 0.1, 0.3, 1, 3, 10]}
+    deterministic: true
+  glove_pool_ffn:
+    kind: pooled_ffn
+    grid: {hidden: [64, 256], lr: [0.001, 0.0003], dropout: [0.3]}
+    fixed: {batch_size: 64, max_epochs: 60, patience: 6, weight_decay: 0.0}
+    deterministic: false
+  distilbert:
+    kind: transformer
+    hf_name: distilbert-base-uncased
+    revision: null                 # after the first run, pin the sha recorded in results/run_metadata.json
+    grid: {lr: [0.00002, 0.00005]}
+    fixed: {epochs: 3, batch_size: 32, max_length: 128, warmup_ratio: 0.1, weight_decay: 0.01, fp16: false}
+    deterministic: false
+    save_weights_seed: 13
+
+analysis:
+  n_boot: 10000
+  bootstrap_seed: 0
+  success_margin_points: 3.0       # H1 / H3 threshold
+  pooled_candidates: [glove_pool_lr, glove_pool_ffn]   # "best pooled" is chosen among these by DEV accuracy
+  comparisons:
+    - {id: C1, a: tfidf_uni_lr, b: tfidf_bi_lr, desc: "local word order (bigrams) added to the unigram baseline"}
+    - {id: C2, a: tfidf_uni_lr, b: glove_pool_lr, desc: "sparse bag-of-words -> dense mean-pooled GloVe (LR in both)"}
+    - {id: C3, a: glove_pool_lr, b: glove_pool_ffn, desc: "linear -> one-hidden-layer FFN on identical pooled features"}
+    - {id: C4, a: BEST_POOLED, b: distilbert, primary: true, desc: "best pooled model (by dev) -> fine-tuned DistilBERT"}
+  negation_gap: {a: BEST_POOLED, b: distilbert}
+  failure_examples_per_category: 4
